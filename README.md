@@ -10,6 +10,28 @@ Historical candles are **not** order-book depth and cannot verify same-moment tw
 
 Research is kept entirely separate from all live trading projects.
 
+## Status (December 2026)
+
+Both lines of work here are finished, and neither found anything to fund.
+Later and stricter work on the same questions (cross-venue Bitcoin markets,
+queue-aware maker orders) continues in private research repositories.
+
+## Bitcoin 15-minute markets, Kalshi and Polymarket (2026-10-24)
+
+Historical quote replays, one contract per signal, after modelled taker fees:
+
+- **Mean reversion on Polymarket** (April 2026, 370 signals): the combined
+  reversal rule picked the winner 58% of the time but paid about that much
+  for it, net **−$0.31** in total. Selling early instead of holding to
+  settlement was worse (about −2.8¢ a contract after round-trip fees).
+  [Result](docs/BTC_EXECUTION_REAL_QUOTES_RESULT_2026-10-24.md),
+  [early exits](docs/BTC_MEAN_REVERSION_EARLY_EXIT_2026-10-24.md).
+- **A sweep of 16 rules on Polymarket** (2,443 markets) and a smaller set on
+  Kalshi: no rule was net-profitable and stable across time. Kalshi's
+  apparent August edge (+$5.31 on 36 signals) became −$1.85 on 32 signals in
+  an independent September sample.
+  [Sweep](docs/BTC_KALSHI_POLYMARKET_FULL_STRATEGY_SWEEP_2026-10-24.md).
+
 ## First completed historical study (2026-10-24)
 
 The [historical result](docs/HISTORICAL_BACKTEST_RESULT_2026-10-24.md) covers **597,797 matching historical NBA price-pair comparisons** across four player-prop series. Only **7** observations showed a positive gross threshold inversion. **0** remained positive after illustrative fees at one pair, **3** were hypothetically positive at 10 pairs, and **5** at 100 pairs. No historical depth was available to show these bigger orders could fill. No real order fills or P&L were measured. **Not ready to fund.**
